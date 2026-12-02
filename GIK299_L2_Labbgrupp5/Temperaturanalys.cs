@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
 namespace GIK299_L2_Labbgrupp5
@@ -16,6 +17,13 @@ namespace GIK299_L2_Labbgrupp5
             {
                 Console.WriteLine($"{i + 1} maj var det {temperatur[i]} °C");
             }
+
         }
+
+        public double RaknaMedelTemp()
+        {
+
+        }
+
     }
 }
