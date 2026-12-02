@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GIK299_L2_Labbgrupp5")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5d0738a18103b916b1f035175fd3b82514f2716e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a325b2e77a7897364f11ff12b85f77b1c5065004")]
 [assembly: System.Reflection.AssemblyProductAttribute("GIK299_L2_Labbgrupp5")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GIK299_L2_Labbgrupp5")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
