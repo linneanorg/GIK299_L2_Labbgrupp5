@@ -44,8 +44,56 @@ namespace GIK299_L2_Labbgrupp5
             return summaMedelTemp / _temperatur.Length;
         }
 
+        // Hämtar högsta temperaturen och vilken dag den inträffade
+        public double HamtaHogstaTemp(out int dagHogst)
+        {
+            // Börjar med att anta att första temperaturen är den högsta
+            double hogstaTemp = _temperatur[0];
+            // Första temperaturen motsvarar dag 1
+            dagHogst = 1;
+
+            // Går igenom resten av temperaturerna
+            for (int i = 1; i < _temperatur.Length; i++)
+            {
+                // Kontrollerar om den aktuella temperaturen är högre än den sparade högsta temperaturen
+                if (_temperatur[i] > hogstaTemp)
+                {
+                    // Uppdaterar högsta temperaturen om ett högre värde hittats
+                    hogstaTemp = _temperatur[i];
+                    // Sparar vilken dag temperaturen inträffade
+                    dagHogst = 1 + 1;
+                }
+            }
+            //Returnerar den högsta temperaturen
+            return hogstaTemp;
+        }
+
+        // Hämtar lägsta temperaturen och vilken dag den inträffade
+        public double HamtarLagstaTemp(out int dagLagst)
+        {
+            // Börjar med att anta att första temperaturen är den lägsta
+            double lagstaTemp = _temperatur[0];
+            // Första temperaturen motsvarar dag 1
+            dagLagst = 1;
+
+            // Går igenom resten av temperaturerna
+            for (int i = 1; i < _temperatur.Length; i++)
+            {
+                // Kontrollerar om den aktuella temperaturen är lägre än den sparade högsta temperaturen
+                if (_temperatur[i] < lagstaTemp)
+                {
+                    // Uppdaterar lägsta temperaturen om ett lägre värde hittats
+                    lagstaTemp = _temperatur[i];
+                    // Sparar vilken dag temperaturen inträffade
+                    dagLagst = i + 1;
+                }
+            }
+            //Returnerar den lägsta temperaturen
+            return lagstaTemp;
+        }
+
         // Räknar ut mediantemperaturen för maj
-        public double MedianTemp()
+        public double RaknaMedianTemp()
         {
             // Skapar en ny array för att sortera temperaturerna
             double[] sorteradTemp = new double[_temperatur.Length];

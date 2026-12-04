@@ -17,8 +17,18 @@
             double medelTemp = manad.RaknaMedelTemp();
             Console.WriteLine($"Medeltemperaturen i maj var {medelTemp:F1} °C");
 
+            // Hämtar och skriver ut den högsta temperaturen och dagen 
+            int dagHogst;
+            double hogstaTemp = manad.HamtaHogstaTemp(out dagHogst);
+            Console.WriteLine($"Högsta temperaturen var {hogstaTemp:F1} °C den {dagHogst} maj");
+
+            // Hämtar och skriver ut den lägsta temperaturen och dagen
+            int dagLagst;
+            double lagstaTemp = manad.HamtarLagstaTemp(out dagLagst);
+            Console.WriteLine($"Lägsta temperaturen var {lagstaTemp:F1} °C den {dagLagst} maj");
+
             // Skapar en variabel som kan anropar metoden räknaMedianTemp och skriver sedan ut 
-            double medianTemp = manad.MedianTemp();
+            double medianTemp = manad.RaknaMedianTemp();
             Console.WriteLine($"Mediantemperaturen i maj var {medianTemp:F1}°C");
 
 
