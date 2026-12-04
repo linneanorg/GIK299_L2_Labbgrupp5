@@ -7,22 +7,31 @@ namespace GIK299_L2_Labbgrupp5
 {
     internal class Temperaturanalys
     {
-        // Vi googlade på temperatur för varje dag i maj i Falun år 2026 och tog svaret som genererades av Googles AI.
-        // Vi gjorde en array för att det var bestämt antal element.
-        private int[] temperatur = { 26, 22, 16, 15, 14, 12, 14, 17, 16, 15, 12, 9, 7, 10, 15, 12, 14, 16, 17, 21, 18, 22, 23, 23, 21, 21, 15, 18, 22, 20, 23 };
+        private double[] _temperatur;
 
+
+        public Temperaturanalys(double[] temperatur)
+        {
+            _temperatur = temperatur;
+        }
         public void SkrivUtVarjeDag()
         {
-            for (int i = 0; i < 31; i++)
+            for (int i = 0; i < _temperatur.Length; i++)
             {
-                Console.WriteLine($"{i + 1} maj var det {temperatur[i]} °C");
+                Console.WriteLine($"{i + 1} maj var det {_temperatur[i]} °C");
             }
 
         }
-
+    
         public double RaknaMedelTemp()
         {
+            double summaMedel = 0;
 
+            for (int i = 0; i < _temperatur.Length; i++)
+            {
+                summaMedel += _temperatur[i];
+            }
+            return summaMedel / _temperatur.Length;
         }
 
     }
