@@ -105,6 +105,42 @@ namespace GIK299_L2_Labbgrupp5
             return sorteradTemp[sorteradTemp.Length / 2];
         }
 
+        public void SorteraStigande()
+        {
+            // Skapar en ny array för att sortera temperaturerna
+            double[] sorteradTemp = new double[_temperatur.Length];
+            // Kopierar temperaturerna till den nya arrayen
+            Array.Copy(_temperatur, sorteradTemp, _temperatur.Length);
+            // Sorterar temperaturerna i stigande ordning
+            Array.Sort(sorteradTemp);
+            //Loopar igenom vår sorterade array och skriver ut temperaturerna i stigande orgning
+            Console.WriteLine("Temperatur i maj i stigande ordning: ");
+            for (int i = 0; i < sorteradTemp.Length; i++)
+            {
+                Console.Write($"{sorteradTemp[i]}°C ");
+            }
+            Console.WriteLine();
+        }
+
+        public void SorteraFallande()
+        {
+            // Skapar en ny array för att sortera temperaturerna
+            double[] sorteradTemp = new double[_temperatur.Length];
+            // Kopierar temperaturerna till den nya arrayen
+            Array.Copy(_temperatur, sorteradTemp, _temperatur.Length);
+            // Sorterar temperaturerna i stigande ordning
+            Array.Sort(sorteradTemp);
+            // Vänder ordningen till fallande
+            Array.Reverse(sorteradTemp);
+            // Loopar igenom vår sorterade array och skriver ut temperaturerna i fallande orgning
+            Console.WriteLine("Temperatur i maj i fallande ordning: ");
+            for (int i = 0; i < sorteradTemp.Length; i++)
+            {
+                Console.Write($"{sorteradTemp[i]}°C ");
+            }
+            Console.WriteLine();
+        }
+
 
     }
 }

@@ -31,6 +31,11 @@
             double medianTemp = manad.RaknaMedianTemp();
             Console.WriteLine($"Mediantemperaturen i maj var {medianTemp:F1}°C");
 
+            // Skriver ut temperaturerna i stigande ordning
+            manad.SorteraStigande();
+
+            //
+            manad.SorteraFallande();
 
         }
     }
