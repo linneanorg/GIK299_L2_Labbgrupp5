@@ -11,15 +11,15 @@
         // Skapar en variabel som kan anropa metoder från klassen 
         Temperaturanalys manad = new Temperaturanalys(temperatur);
             // Skriver ut temperaturen för varje dag i maj
-            manad.SkrivUtVarjeDag();
+            manad.SkriverUtVarjeDag();
 
             // Skapar en variabel som kan anropar metoden räknaMedelTemp och skriver sedan ut
-            double medelTemp = manad.RaknaMedelTemp();
+            double medelTemp = manad.RaknarMedelTemp();
             Console.WriteLine($"Medeltemperaturen i maj var {medelTemp:F1} °C");
 
             // Hämtar och skriver ut den högsta temperaturen och dagen 
             int dagHogst;
-            double hogstaTemp = manad.HamtaHogstaTemp(out dagHogst);
+            double hogstaTemp = manad.HamtarHogstaTemp(out dagHogst);
             Console.WriteLine($"Högsta temperaturen var {hogstaTemp:F1} °C den {dagHogst} maj");
 
             // Hämtar och skriver ut den lägsta temperaturen och dagen
@@ -27,15 +27,22 @@
             double lagstaTemp = manad.HamtarLagstaTemp(out dagLagst);
             Console.WriteLine($"Lägsta temperaturen var {lagstaTemp:F1} °C den {dagLagst} maj");
 
-            // Skapar en variabel som kan anropar metoden räknaMedianTemp och skriver sedan ut 
-            double medianTemp = manad.RaknaMedianTemp();
+            // Skapar en variabel som anropar metoden räknaMedianTemp och skriver sedan ut 
+            double medianTemp = manad.RaknarMedianTemp();
             Console.WriteLine($"Mediantemperaturen i maj var {medianTemp:F1}°C");
 
             // Skriver ut temperaturerna i stigande ordning
-            manad.SorteraStigande();
+            manad.SorterarStigande();
+            // Skriver ut temperaturerna i fallande ordning 
+            manad.SorterarFallande();
 
-            //
-            manad.SorteraFallande();
+            // Ber användaren om ett tröskelvärde
+            Console.Write("Ange tröskelvärde: ");
+            // Tar in svaret och konverterar till en double
+            double troskelvarde = double.Parse(Console.ReadLine());
+
+            // Skriver ut temperaturerna över angett tröskelvärde
+            manad.FiltrerarTemperatur(troskelvarde);
 
         }
     }

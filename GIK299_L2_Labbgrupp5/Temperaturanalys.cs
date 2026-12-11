@@ -17,7 +17,7 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Skriver ut temperaturen för varje dag i maj
-        public void SkrivUtVarjeDag()
+        public void SkriverUtVarjeDag()
         {
             // Loopar igenom alla temperaturer i arrayen
             for (int i = 0; i < _temperatur.Length; i++)
@@ -29,7 +29,7 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Räknar ut medeltemperaturen för maj
-        public double RaknaMedelTemp()
+        public double RaknarMedelTemp()
         {
             // Variabel som håller summan av alla temperaturer
             double summaMedelTemp = 0;
@@ -45,7 +45,7 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Hämtar högsta temperaturen och vilken dag den inträffade
-        public double HamtaHogstaTemp(out int dagHogst)
+        public double HamtarHogstaTemp(out int dagHogst)
         {
             // Börjar med att anta att första temperaturen är den högsta
             double hogstaTemp = _temperatur[0];
@@ -93,7 +93,7 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Räknar ut mediantemperaturen för maj
-        public double RaknaMedianTemp()
+        public double RaknarMedianTemp()
         {
             // Skapar en ny array för att sortera temperaturerna
             double[] sorteradTemp = new double[_temperatur.Length];
@@ -105,7 +105,8 @@ namespace GIK299_L2_Labbgrupp5
             return sorteradTemp[sorteradTemp.Length / 2];
         }
 
-        public void SorteraStigande()
+        // En metod som sorterar i stigande ordning
+        public void SorterarStigande()
         {
             // Skapar en ny array för att sortera temperaturerna
             double[] sorteradTemp = new double[_temperatur.Length];
@@ -122,7 +123,8 @@ namespace GIK299_L2_Labbgrupp5
             Console.WriteLine();
         }
 
-        public void SorteraFallande()
+        // En metod som sorterar i fallande ordning
+        public void SorterarFallande()
         {
             // Skapar en ny array för att sortera temperaturerna
             double[] sorteradTemp = new double[_temperatur.Length];
@@ -139,6 +141,21 @@ namespace GIK299_L2_Labbgrupp5
                 Console.Write($"{sorteradTemp[i]}°C ");
             }
             Console.WriteLine();
+        }
+
+        // En metod som filtrerar temperaturdata då temperaturen överstiger tröskelvärdet
+        public void FiltrerarTemperatur(double troskelvarde)
+        {
+            // En for-loop som går igenom arrayen
+            for (int i = 0; i < _temperatur.Length; i++)
+            {
+                // En if-sats med villkor som hittar temperaturen över tröskelvärdet som angetts
+                if (_temperatur[i] > troskelvarde)
+                {
+                    Console.WriteLine($"{i + 1} maj: {_temperatur[i]} °C");
+                }
+            }
+
         }
 
 
