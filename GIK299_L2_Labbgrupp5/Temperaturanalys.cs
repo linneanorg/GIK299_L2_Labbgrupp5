@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata.Ecma335;
 using System.Text;
 
@@ -8,12 +9,23 @@ namespace GIK299_L2_Labbgrupp5
     internal class Temperaturanalys
     {
         // Privat array som lagrar temperaturerna i maj
-        private double[] _temperatur;
+        private int[] _temperatur;
 
         // Konstruktor som tar emot temperaturarrayen och sparar den i objektet
-        public Temperaturanalys(double[] temperatur)
+        public Temperaturanalys(int[] temperatur)
         {
             _temperatur = temperatur;
+        }
+
+        // Skapar en array med datumen 1-31
+        private int[] SkaparDatum()
+        {
+            int[] datum = new int[_temperatur.Length];
+            for (int i = 0; i < datum.Length; i++)
+            {
+                datum[i] = i + 1;
+            }
+            return datum;
         }
 
         // Skriver ut temperaturen för varje dag i maj
@@ -29,10 +41,10 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Räknar ut medeltemperaturen för maj
-        public double RaknarMedelTemp()
+        public int RaknarMedelTemp()
         {
             // Variabel som håller summan av alla temperaturer
-            double summaMedelTemp = 0;
+            int summaMedelTemp = 0;
 
             // Loopar igenom arrayen
             for (int i = 0; i < _temperatur.Length; i++)
@@ -45,10 +57,10 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Hämtar högsta temperaturen och vilken dag den inträffade
-        public double HamtarHogstaTemp(out int dagHogst)
+        public int HamtarHogstaTemp(out int dagHogst)
         {
             // Börjar med att anta att första temperaturen är den högsta
-            double hogstaTemp = _temperatur[0];
+            int hogstaTemp = _temperatur[0];
             // Första temperaturen motsvarar dag 1
             dagHogst = 1;
 
@@ -69,10 +81,10 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Hämtar lägsta temperaturen och vilken dag den inträffade
-        public double HamtarLagstaTemp(out int dagLagst)
+        public int HamtarLagstaTemp(out int dagLagst)
         {
             // Börjar med att anta att första temperaturen är den lägsta
-            double lagstaTemp = _temperatur[0];
+            int lagstaTemp = _temperatur[0];
             // Första temperaturen motsvarar dag 1
             dagLagst = 1;
 
@@ -93,10 +105,10 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Räknar ut mediantemperaturen för maj
-        public double RaknarMedianTemp()
+        public int RaknarMedianTemp()
         {
             // Skapar en ny array för att sortera temperaturerna
-            double[] sorteradTemp = new double[_temperatur.Length];
+            int[] sorteradTemp = new int[_temperatur.Length];
             // Kopierar temperaturerna till den nya arrayen
             Array.Copy(_temperatur, sorteradTemp, _temperatur.Length);
             // Sorterar temperaturerna i storleksordning
@@ -109,16 +121,18 @@ namespace GIK299_L2_Labbgrupp5
         public void SorterarStigande()
         {
             // Skapar en ny array för att sortera temperaturerna
-            double[] sorteradTemp = new double[_temperatur.Length];
+            int[] sorteradTemp = new int[_temperatur.Length];
             // Kopierar temperaturerna till den nya arrayen
             Array.Copy(_temperatur, sorteradTemp, _temperatur.Length);
-            // Sorterar temperaturerna i stigande ordning
-            Array.Sort(sorteradTemp);
-            //Loopar igenom vår sorterade array och skriver ut temperaturerna i stigande orgning
+            // Anropar SkaparDatum
+            int[] datum = SkaparDatum();
+            // Sorterar temperaturerna och datumen i stigande ordning
+            Array.Sort(sorteradTemp, datum);
+            //Loopar igenom vår sorterade array och skriver ut temperaturerna och datumen
             Console.WriteLine("Temperatur i maj i stigande ordning: ");
             for (int i = 0; i < sorteradTemp.Length; i++)
             {
-                Console.Write($"{sorteradTemp[i]}°C ");
+                Console.WriteLine($"{datum[i]} maj: {sorteradTemp[i]}°C ");
             }
             Console.WriteLine();
         }
@@ -127,24 +141,26 @@ namespace GIK299_L2_Labbgrupp5
         public void SorterarFallande()
         {
             // Skapar en ny array för att sortera temperaturerna
-            double[] sorteradTemp = new double[_temperatur.Length];
+            int[] sorteradTemp = new int[_temperatur.Length];
             // Kopierar temperaturerna till den nya arrayen
             Array.Copy(_temperatur, sorteradTemp, _temperatur.Length);
-            // Sorterar temperaturerna i stigande ordning
-            Array.Sort(sorteradTemp);
-            // Vänder ordningen till fallande
+            // Anropar SkaparDatum
+            int[] datum = SkaparDatum();
+            // Sorterar temperaturerna och datumen i fallande ordning 
+            Array.Sort(sorteradTemp, datum);
             Array.Reverse(sorteradTemp);
-            // Loopar igenom vår sorterade array och skriver ut temperaturerna i fallande orgning
+            Array.Reverse(datum);
+            //Loopar igenom vår sorterade array och skriver ut temperaturerna och datumen
             Console.WriteLine("Temperatur i maj i fallande ordning: ");
             for (int i = 0; i < sorteradTemp.Length; i++)
             {
-                Console.Write($"{sorteradTemp[i]}°C ");
+                Console.WriteLine($"{datum[i]} maj: {sorteradTemp[i]}°C ");
             }
             Console.WriteLine();
         }
 
         // En metod som filtrerar temperaturdata då temperaturen överstiger tröskelvärdet
-        public void FiltrerarTemperatur(double troskelvarde)
+        public void FiltrerarTemperatur(int troskelvarde)
         {
             // En for-loop som går igenom arrayen
             for (int i = 0; i < _temperatur.Length; i++)
@@ -158,6 +174,29 @@ namespace GIK299_L2_Labbgrupp5
 
         }
 
+        //
+        public void SkriverUtValdDag(int valdDag)
+        {
+            // Omvandlar datumet till rätt index i arrayen
+            int indexTemp = valdDag - 1;
+            // Skriver ut temperaturen för valda datumet
+            Console.WriteLine($"{valdDag} maj {_temperatur[indexTemp]} °C");
+            // Kontrollerar om det finns en dag före valt datum och skriver isåfall ut det
+            if (valdDag > 1)
+            {
+                Console.WriteLine($"{valdDag - 1} maj: {_temperatur[indexTemp - 1]} °C");
+            }
+            // Kontrollerar om det finns en dag efter valt datum och skriver isåfall ut det
+            if (valdDag < _temperatur.Length)
+            {
+                Console.WriteLine($"{valdDag + 1} maj: {_temperatur[indexTemp + 1]} °C");
+            }
+            // Om det inte finns en dag innan eller efter så skrivs ett felmeddelande ut
+            if (valdDag < 1 || valdDag > _temperatur.Length)
+            {
+                Console.WriteLine("Ogiltigt datum, försök igen!");
+            }
+        }
 
     }
 }

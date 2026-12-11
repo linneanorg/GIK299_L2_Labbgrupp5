@@ -1,1 +1,1 @@
-﻿
+﻿Ändrade till int då decimalerna var 0, då sparar vi minne
