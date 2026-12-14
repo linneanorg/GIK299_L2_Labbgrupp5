@@ -1,1 +1,2 @@
 ﻿Ändrade till int då decimalerna var 0, då sparar vi minne
+Vi googlade på temperatur för varje dag i maj i Falun år 2026 och tog svaret som genererades av Googles AI.
