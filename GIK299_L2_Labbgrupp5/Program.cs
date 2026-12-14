@@ -4,12 +4,27 @@
     {
         static void Main(string[] args)
         {
+            // Vi gjorde en array för att det är ett bestämt antal element.
+            int[] temperatur = { 26, 22, 16, 15, 14, 12, 14, 17, 16, 15, 12, 9, 7, 10, 15, 12, 14, 16, 17, 21, 18, 22, 23, 23, 21, 21, 15, 18, 22, 20, 23 };
+            
+            // Deklarerar en variabel
+            bool korProgram = true;
 
-        // Vi gjorde en array för att det är ett bestämt antal element.
-        int[] temperatur = { 26, 22, 16, 15, 14, 12, 14, 17, 16, 15, 12, 9, 7, 10, 15, 12, 14, 16, 17, 21, 18, 22, 23, 23, 21, 21, 15, 18, 22, 20, 23 };
+            // Välkomstmeddelande
+            Console.WriteLine("--------------------------------- Välkommen till programmet Disas temperaturanalys ---------------------------------");
+            Console.WriteLine();
 
-        // Skapar en variabel som kan anropa metoder från klassen 
-        Temperaturanalys manad = new Temperaturanalys(temperatur);
+            // En while-loop som håller igång programmet
+            while (korProgram)
+            {
+                // Meny
+                Console.WriteLine("\t\t\t\t\t---------- HUVUDMENY ----------");
+                Console.WriteLine("");
+            
+
+
+            // Skapar en variabel som kan anropa metoder från klassen 
+            Temperaturanalys manad = new Temperaturanalys(temperatur);
             // Skriver ut temperaturen för varje dag i maj
             manad.SkrivUtVarjeDag();
 
@@ -53,6 +68,8 @@
             // Skapar en variabel som anropar metoden och skriver ut vanligaste förekommande temperaturen i maj
             int vanligasteTemp = manad.HamtaVanligasteTemp();
             Console.WriteLine($"Den vanligaste förekommande temperaturen i maj var {vanligasteTemp}°C");
+
+            }
 
         }
     }
