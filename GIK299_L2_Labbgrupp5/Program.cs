@@ -11,44 +11,48 @@
         // Skapar en variabel som kan anropa metoder från klassen 
         Temperaturanalys manad = new Temperaturanalys(temperatur);
             // Skriver ut temperaturen för varje dag i maj
-            manad.SkriverUtVarjeDag();
+            manad.SkrivUtVarjeDag();
 
             // Skapar en variabel som kan anropar metoden räknaMedelTemp och skriver sedan ut
-            int medelTemp = manad.RaknarMedelTemp();
+            int medelTemp = manad.RaknaMedelTemp();
             Console.WriteLine($"Medeltemperaturen i maj var {medelTemp:F1} °C");
 
             // Hämtar och skriver ut den högsta temperaturen och dagen 
             int dagHogst;
-            int hogstaTemp = manad.HamtarHogstaTemp(out dagHogst);
+            int hogstaTemp = manad.HamtaHogstaTemp(out dagHogst);
             Console.WriteLine($"Högsta temperaturen var {hogstaTemp:F1} °C den {dagHogst} maj");
 
             // Hämtar och skriver ut den lägsta temperaturen och dagen
             int dagLagst;
-            int lagstaTemp = manad.HamtarLagstaTemp(out dagLagst);
+            int lagstaTemp = manad.HamtaLagstaTemp(out dagLagst);
             Console.WriteLine($"Lägsta temperaturen var {lagstaTemp:F1} °C den {dagLagst} maj");
 
             // Skapar en variabel som anropar metoden räknaMedianTemp och skriver sedan ut 
-            int medianTemp = manad.RaknarMedianTemp();
+            int medianTemp = manad.RaknaMedianTemp();
             Console.WriteLine($"Mediantemperaturen i maj var {medianTemp:F1}°C");
 
             // Skriver ut temperaturerna i stigande ordning
-            manad.SorterarStigande();
+            manad.SorteraStigande();
             // Skriver ut temperaturerna i fallande ordning 
-            manad.SorterarFallande();
+            manad.SorteraFallande();
 
             // Ber användaren om ett tröskelvärde
             Console.Write("Ange tröskelvärde: ");
             // Läser in svaret och konverterar till en int
             int troskelvarde = int.Parse(Console.ReadLine());
             // Anropar temperaturerna över angett tröskelvärde
-            manad.FiltrerarTemperatur(troskelvarde);
+            manad.FiltreraTemperatur(troskelvarde);
 
             // Ber användaren om valt datum
-            Console.WriteLine("Ange ett datum: ");
+            Console.Write("Ange ett datum: ");
             // Läser in svaret och konverterar till en int
             int valdDag = int.Parse(Console.ReadLine());
             // Anropar vald dag + dagen innan och efter
-            manad.SkriverUtValdDag(valdDag);
+            manad.SkrivUtValdDag(valdDag);
+
+            // Skapar en variabel som anropar metoden och skriver ut vanligaste förekommande temperaturen i maj
+            int vanligasteTemp = manad.HamtaVanligasteTemp();
+            Console.WriteLine($"Den vanligaste förekommande temperaturen i maj var {vanligasteTemp}°C");
 
         }
     }
