@@ -17,7 +17,9 @@ namespace GIK299_L2_Labbgrupp5
             bool korProgram = true;
 
             // Välkomstmeddelande
+            Console.ForegroundColor = ConsoleColor.DarkYellow;
             Console.WriteLine("--------------------------------- Välkommen till programmet Disas temperaturanalys ---------------------------------");
+            Console.ResetColor();
             Console.WriteLine();
 
             // En while-loop som håller igång programmet
@@ -25,7 +27,9 @@ namespace GIK299_L2_Labbgrupp5
             {
                 // Meny
                 Console.WriteLine();
+                Console.ForegroundColor = ConsoleColor.DarkGreen;
                 Console.WriteLine("\t\t\t\t\t---------- HUVUDMENY ----------");
+                Console.ResetColor();
                 Console.WriteLine();
                 Console.WriteLine();
                 Console.WriteLine("1. Lista över temperaturdata i maj");
@@ -119,7 +123,10 @@ namespace GIK299_L2_Labbgrupp5
 
                         case Meny.Avsluta:
                             // Avslutningsmeddelande
-                            Console.WriteLine("\tTack för att du använde vårt program Disas temperaturanalys :)\n \tHej då!");
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
+                            Console.WriteLine("\tTack för att du använde vårt program Disas temperaturanalys :)");
+                            Console.ResetColor();
+                            Console.WriteLine("\tHej då!");
                             korProgram = false;
                             break;
 
@@ -128,7 +135,9 @@ namespace GIK299_L2_Labbgrupp5
                 // Om användaren skriver något utöver våra val kommer felmeddelande
                 else
                 {
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
                     Console.WriteLine("Ogiltigt val. Försök igen!");
+                    Console.ResetColor();
                 }
 
             }
