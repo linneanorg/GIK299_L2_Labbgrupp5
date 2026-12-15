@@ -64,27 +64,27 @@ namespace GIK299_L2_Labbgrupp5
                         case Meny.Medeltemp:
                             // Skapar en variabel som kan anropar metoden räknaMedelTemp och skriver sedan ut
                             int medelTemp = manad.RaknaMedelTemp();
-                            Console.WriteLine($"Medeltemperaturen i maj var {medelTemp:F1} °C");
+                            Console.WriteLine($"\tMedeltemperaturen i maj var {medelTemp:F1} °C");
                             break;
 
                         case Meny.HogstTemp:
                             // Hämtar och skriver ut den högsta temperaturen och dagen 
                             int dagHogst;
                             int hogstaTemp = manad.HamtaHogstaTemp(out dagHogst);
-                            Console.WriteLine($"Högsta temperaturen var {hogstaTemp:F1} °C den {dagHogst} maj");
+                            Console.WriteLine($"\tHögsta temperaturen var {hogstaTemp:F1} °C den {dagHogst} maj");
                             break;
 
                         case Meny.LagstTemp:
                             // Hämtar och skriver ut den lägsta temperaturen och dagen
                             int dagLagst;
                             int lagstaTemp = manad.HamtaLagstaTemp(out dagLagst);
-                            Console.WriteLine($"Lägsta temperaturen var {lagstaTemp:F1} °C den {dagLagst} maj");
+                            Console.WriteLine($"\tLägsta temperaturen var {lagstaTemp:F1} °C den {dagLagst} maj");
                             break;
 
                         case Meny.MedianTemp:
                             // Skapar en variabel som anropar metoden räknaMedianTemp och skriver sedan ut 
                             int medianTemp = manad.RaknaMedianTemp();
-                            Console.WriteLine($"Mediantemperaturen i maj var {medianTemp:F1}°C");
+                            Console.WriteLine($"\tMediantemperaturen i maj var {medianTemp:F1}°C");
                             break;
 
                         case Meny.SorteraStigande:
@@ -98,27 +98,49 @@ namespace GIK299_L2_Labbgrupp5
                             break;
 
                         case Meny.Troskelvarde:
+                            // Deklarerar en variabel
+                            int troskelvarde;
                             // Ber användaren om ett tröskelvärde
                             Console.Write("Ange tröskelvärde: ");
-                            // Läser in svaret och konverterar till en int
-                            int troskelvarde = int.Parse(Console.ReadLine());
-                            // Anropar temperaturerna över angett tröskelvärde
+                            // Om input inte går att omvandla till en int eller är utanför temperaturerna i maj skrivs 
+                            // ett felmeddelande ut och användaren får en ny chans
+                            while (!int.TryParse(Console.ReadLine(), out troskelvarde) || troskelvarde < 7 || troskelvarde > 26)
+                            {
+                                Console.ForegroundColor = ConsoleColor.DarkRed;
+                                Console.WriteLine();
+                                Console.WriteLine("Ogiltig inmatning, försök igen!");
+                                Console.ResetColor();
+                                Console.WriteLine();
+                                Console.Write("Ange tröskelvärde: ");
+                            }
+                            // Anropar metoden
                             manad.FiltreraTemperatur(troskelvarde);
                             break;
 
                         case Meny.ValdDag:
+                            // Deklarerar en variabel
+                            int valdDag;
                             // Ber användaren om valt datum
-                            Console.Write("Ange ett datum: ");
-                            // Läser in svaret och konverterar till en int
-                            int valdDag = int.Parse(Console.ReadLine());
-                            // Anropar vald dag + dagen innan och efter
+                            Console.Write("Ange ett datum i maj: ");
+                            // Om input inte går att omvandla till en int eller är utanför månadens datum skrivs 
+                            // ett felmeddelande ut och användaren får en ny chans
+                            while (!int.TryParse(Console.ReadLine(), out valdDag) || valdDag < 1 || valdDag > 31)
+                                {
+                                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                                    Console.WriteLine();
+                                    Console.WriteLine("Ogiltig inmatning, försök igen!");
+                                    Console.ResetColor();
+                                    Console.WriteLine();
+                                    Console.Write("Ange ett datum i maj: ");
+                                }
+                            // Anropar metoden
                             manad.SkrivUtValdDag(valdDag);
                             break;
 
                         case Meny.VanligastTemp:
                             // Skapar en variabel som anropar metoden och skriver ut vanligaste förekommande temperaturen i maj
                             int vanligasteTemp = manad.HamtaVanligasteTemp();
-                            Console.WriteLine($"Den vanligaste förekommande temperaturen i maj var {vanligasteTemp}°C");
+                            Console.WriteLine($"\tDen vanligaste förekommande temperaturen i maj var {vanligasteTemp}°C");
                             break;
 
                         case Meny.Avsluta:

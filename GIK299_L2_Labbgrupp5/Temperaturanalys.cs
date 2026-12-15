@@ -17,7 +17,7 @@ namespace GIK299_L2_Labbgrupp5
             _temperatur = temperatur;
         }
 
-        // Skapar en array med datumen 1-31
+        // Metod som skapar en array med datumen 1-31
         private int[] SkapaDatum()
         {
             int[] datum = new int[_temperatur.Length];
@@ -35,7 +35,7 @@ namespace GIK299_L2_Labbgrupp5
             for (int i = 0; i < _temperatur.Length; i++)
             {
                 // Skriver ut datum och dagens temperatur
-                Console.WriteLine($"{i + 1} maj var det {_temperatur[i]} °C");
+                Console.WriteLine($"\t{i + 1} maj var det {_temperatur[i]} °C");
             }
 
         }
@@ -129,10 +129,10 @@ namespace GIK299_L2_Labbgrupp5
             // Sorterar temperaturerna och datumen i stigande ordning
             Array.Sort(sorteradTemp, datum);
             //Loopar igenom vår sorterade array och skriver ut temperaturerna och datumen
-            Console.WriteLine("Temperatur i maj i stigande ordning: ");
+            Console.WriteLine("\tTemperatur i maj i stigande ordning: ");
             for (int i = 0; i < sorteradTemp.Length; i++)
             {
-                Console.WriteLine($"{datum[i]} maj: {sorteradTemp[i]}°C ");
+                Console.WriteLine($"\t{datum[i]} maj: {sorteradTemp[i]}°C ");
             }
             Console.WriteLine();
         }
@@ -151,10 +151,10 @@ namespace GIK299_L2_Labbgrupp5
             Array.Reverse(sorteradTemp);
             Array.Reverse(datum);
             //Loopar igenom vår sorterade array och skriver ut temperaturerna och datumen
-            Console.WriteLine("Temperatur i maj i fallande ordning: ");
+            Console.WriteLine("\tTemperatur i maj i fallande ordning: ");
             for (int i = 0; i < sorteradTemp.Length; i++)
             {
-                Console.WriteLine($"{datum[i]} maj: {sorteradTemp[i]}°C ");
+                Console.WriteLine($"\t{datum[i]} maj: {sorteradTemp[i]}°C ");
             }
             Console.WriteLine();
         }
@@ -162,13 +162,14 @@ namespace GIK299_L2_Labbgrupp5
         // En metod som filtrerar temperaturdata då temperaturen överstiger tröskelvärdet
         public void FiltreraTemperatur(int troskelvarde)
         {
+            Console.WriteLine();
             // En for-loop som går igenom arrayen
             for (int i = 0; i < _temperatur.Length; i++)
             {
                 // En if-sats med villkor som hittar temperaturen över tröskelvärdet som angetts
                 if (_temperatur[i] > troskelvarde)
                 {
-                    Console.WriteLine($"{i + 1} maj: {_temperatur[i]} °C");
+                    Console.WriteLine($"\t{i + 1} maj: {_temperatur[i]} °C");
                 }
             }
 
@@ -177,24 +178,46 @@ namespace GIK299_L2_Labbgrupp5
         // En metod som skriver ut vald dag plus dagen innan och efter
         public void SkrivUtValdDag(int valdDag)
         {
-            // Omvandlar datumet till rätt index i arrayen
-            int indexTemp = valdDag - 1;
-            // Skriver ut temperaturen för valda datumet
-            Console.WriteLine($"{valdDag} maj {_temperatur[indexTemp]} °C");
-            // Kontrollerar om det finns en dag före valt datum och skriver isåfall ut det
-            if (valdDag > 1)
+            // Kontrollerar om användaren skriver ett datum som finns i maj
+            if (valdDag >= 1 && valdDag <= _temperatur.Length)
             {
-                Console.WriteLine($"{valdDag - 1} maj: {_temperatur[indexTemp - 1]} °C");
+                // Omvandlar datumet till rätt index i arrayen
+                int indexTemp = valdDag - 1;
+                // Utskrift om användaren skriver 1 
+                if (valdDag == 1)
+                {
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    Console.WriteLine();
+                    Console.WriteLine("\tDet finns ingen dag innan.");
+                    Console.ResetColor();
+                    Console.WriteLine($"\t{valdDag} maj {_temperatur[indexTemp]} °C");
+                    Console.WriteLine($"\t{valdDag + 1} maj: {_temperatur[indexTemp + 1]} °C");
+                }
+                // Utskrift om användaren skriver 2-30
+                else if (valdDag > 1 && valdDag < 31)
+                {
+                    Console.WriteLine();
+                    Console.WriteLine($"\t{valdDag - 1} maj: {_temperatur[indexTemp - 1]} °C");
+                    Console.WriteLine($"\t{valdDag} maj {_temperatur[indexTemp]} °C");
+                    Console.WriteLine($"\t{valdDag + 1} maj: {_temperatur[indexTemp + 1]} °C");
+                }
+                // Utkrift om användaren skriver 31
+                else if (valdDag == 31)
+                {
+                    Console.WriteLine();
+                    Console.WriteLine($"\t{valdDag - 1} maj: {_temperatur[indexTemp - 1]} °C");
+                    Console.WriteLine($"\t{valdDag} maj {_temperatur[indexTemp]} °C");
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    Console.WriteLine("\tDet finns ingen dag efter.");
+                    Console.ResetColor();
+                }
             }
-            // Kontrollerar om det finns en dag efter valt datum och skriver isåfall ut det
-            if (valdDag < _temperatur.Length)
+            // Felmeddelande om användaren skriver något utanför ramen
+            else
             {
-                Console.WriteLine($"{valdDag + 1} maj: {_temperatur[indexTemp + 1]} °C");
-            }
-            // Om det inte finns en dag innan eller efter så skrivs ett felmeddelande ut
-            if (valdDag < 1 || valdDag > _temperatur.Length)
-            {
+                Console.ForegroundColor = ConsoleColor.DarkRed;
                 Console.WriteLine("Ogiltigt datum, försök igen!");
+                Console.ResetColor();
             }
         }
 
