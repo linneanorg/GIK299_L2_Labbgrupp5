@@ -212,13 +212,6 @@ namespace GIK299_L2_Labbgrupp5
                     Console.ResetColor();
                 }
             }
-            // Felmeddelande om användaren skriver något utanför ramen
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.DarkRed;
-                Console.WriteLine("Ogiltigt datum, försök igen!");
-                Console.ResetColor();
-            }
         }
 
         // En metod som får fram den vanligaste förekommande temperaturen i maj
