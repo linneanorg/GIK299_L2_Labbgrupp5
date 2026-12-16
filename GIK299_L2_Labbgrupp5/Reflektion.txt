@@ -1,4 +1,10 @@
-﻿Ändrade till int då decimalerna var 0, då sparar vi minne
-Vi googlade på temperatur för varje dag i maj i Falun år 2026 och tog svaret som genererades av Googles AI.
-Enum motivering
-Om Disa vill ha andra månader 
+﻿Eftersom vi använt en array så kan inte Disa lägga till eller ta bort element eftersom den har en fast storlek efter
+den skapats.
+Om Disa vill analysera fler månader kan vi skapa fler arrayer för dessa månader.
+Då hade vi behövt döpa varje array efter månaden och inte bara temperatur som den heter nu.
+Enligt vårt program hade vi även behövt göra nya metoder och nya fält då det fält vi gjort är kopplat till månaden maj. 
+Om vi hade använt oss av en lista så hade vi kunnat koppla ihop datumen med temperaturen direkt i listan istället för 
+att skapa två arrayer för detta. Disa hade då även kunnat lägga till och ta bort de månader eller dagar hon önskar, 
+istället för att skapa nya arrayer. 
+Vi har använt AI som ett hjälpmedel för att få förklaringar och bolla tankar och idéer. Har även använt AI för att
+kontrollera att programmet stämmer överens med kraven. 

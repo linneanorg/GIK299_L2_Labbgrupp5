@@ -8,7 +8,7 @@ namespace GIK299_L2_Labbgrupp5
 {
     internal class Temperaturanalys
     {
-        // Privat array som lagrar temperaturerna i maj
+        // Privat fält som lagrar temperaturvärden för maj
         private int[] _temperatur;
 
         // Konstruktor som tar emot temperaturarrayen och sparar den i objektet
@@ -41,10 +41,10 @@ namespace GIK299_L2_Labbgrupp5
         }
 
         // Räknar ut medeltemperaturen för maj
-        public int RaknaMedelTemp()
+        public double RaknaMedelTemp()
         {
             // Variabel som håller summan av alla temperaturer
-            int summaMedelTemp = 0;
+            double summaMedelTemp = 0;
 
             // Loopar igenom arrayen
             for (int i = 0; i < _temperatur.Length; i++)
@@ -56,52 +56,60 @@ namespace GIK299_L2_Labbgrupp5
             return summaMedelTemp / _temperatur.Length;
         }
 
-        // Hämtar högsta temperaturen och vilken dag den inträffade
-        public int HamtaHogstaTemp(out int dagHogst)
+        // Hämtar och skriver ut den högsta temperaturen och vilka dagar den inträffade
+        public void HamtaHogstaTemp()
         {
             // Börjar med att anta att första temperaturen är den högsta
             int hogstaTemp = _temperatur[0];
-            // Första temperaturen motsvarar dag 1
-            dagHogst = 1;
 
-            // Går igenom resten av temperaturerna
+            // Går igenom arrayen för att hitta den högsta temperaturen
             for (int i = 1; i < _temperatur.Length; i++)
             {
-                // Kontrollerar om den aktuella temperaturen är högre än den sparade högsta temperaturen
                 if (_temperatur[i] > hogstaTemp)
                 {
-                    // Uppdaterar högsta temperaturen om ett högre värde hittats
                     hogstaTemp = _temperatur[i];
-                    // Sparar vilken dag temperaturen inträffade
-                    dagHogst = 1 + 1;
                 }
             }
-            //Returnerar den högsta temperaturen
-            return hogstaTemp;
+
+            // Skriver ut den högsta temperturen
+            Console.WriteLine($"\tHögsta temperaturen var {hogstaTemp} °C följande dagar:");
+
+            // Går igenom arrayen igen för att hitta alla dagar med den höggsta temperaturen
+            for (int i = 0; i < _temperatur.Length; i++)
+            {
+                if (_temperatur[i] == hogstaTemp)
+                {
+                    Console.WriteLine($"\t{i + 1} maj");
+                }
+            }
         }
 
-        // Hämtar lägsta temperaturen och vilken dag den inträffade
-        public int HamtaLagstaTemp(out int dagLagst)
+        // Hämtar och skriver ut den lägsta temperaturen och vilka dagar den inträffade
+        public void HamtaLagstaTemp()
         {
             // Börjar med att anta att första temperaturen är den lägsta
             int lagstaTemp = _temperatur[0];
-            // Första temperaturen motsvarar dag 1
-            dagLagst = 1;
 
-            // Går igenom resten av temperaturerna
+            // Går igenom arrayen för att hitta den lägsta temperaturen
             for (int i = 1; i < _temperatur.Length; i++)
             {
-                // Kontrollerar om den aktuella temperaturen är lägre än den sparade högsta temperaturen
                 if (_temperatur[i] < lagstaTemp)
                 {
-                    // Uppdaterar lägsta temperaturen om ett lägre värde hittats
                     lagstaTemp = _temperatur[i];
-                    // Sparar vilken dag temperaturen inträffade
-                    dagLagst = i + 1;
                 }
             }
-            //Returnerar den lägsta temperaturen
-            return lagstaTemp;
+
+            // Skriver ut den lägsta temperturen
+            Console.WriteLine($"\tLägsta temperaturen var {lagstaTemp} °C följande dagar:");
+            
+            // Går igenom arrayen igen för att hitta alla dagar med den lägsta temperaturen
+            for (int i = 0; i < _temperatur.Length; i++)
+            {
+                if (_temperatur[i] == lagstaTemp)
+                {
+                    Console.WriteLine($"\t{i + 1} maj");
+                }
+            }
         }
 
         // Räknar ut mediantemperaturen för maj
@@ -214,18 +222,18 @@ namespace GIK299_L2_Labbgrupp5
             }
         }
 
-        // En metod som får fram den vanligaste förekommande temperaturen i maj
-        public int HamtaVanligasteTemp()
+        // En metod som hittar och skriver ut den vanligaste temperaturen i maj
+        public void HamtaVanligasteTemp()
         {
-            // Skapar två variabler
-            int vanligasteTemp = _temperatur[0];
+            // En variabel som håller reda på den vanligaste temperaturen
             int mestForekommande = 0;
-            // Väljer vilken temperatur vi ska undersöka i arrayen
+
+            // En loop som går igenom alla temperaturer
             for (int i = 0; i < _temperatur.Length; i++)
             {
-                // Deklarerar en variabel som antar värdet 0
+                // Räknar hur många gånger temperaturen förekommer
                 int antal = 0;
-                // Räknar mest förekommande temperaturer i arrayen
+                
                 for (int jamfor = 0; jamfor < _temperatur.Length; jamfor++)
                 {
                     // Jämför två temperaturer
@@ -234,15 +242,56 @@ namespace GIK299_L2_Labbgrupp5
                         antal++;
                     }
                 }
-                // Om antal från loopen är större än antal i mestForekommande ersätts det med nya värden
+                // Om antal från loopen är större än antal i mestForekommande ersätts det
                 if (antal > mestForekommande)
                 {
                     mestForekommande = antal;
-                    vanligasteTemp = _temperatur[i];
                 }
             }
-            // Returnerar den vanligaste temperaturen i maj
-            return vanligasteTemp;
+
+            // Kontrollerar om alla temperaturer är unika
+            if (mestForekommande == 1)
+            {
+                Console.WriteLine("\tDet finns ingen vanligast förekommande temperatur, alla dagar har olika temperaturer!");
+            }
+            else
+            {
+                Console.WriteLine($"\tDen vanligaste temperaturen förekommer {mestForekommande} gånger:");
+
+                // Går igenom temperaturerna igen för att hitta alla med högst antal lika temperaturer
+                for (int i = 0; i < _temperatur.Length; i++)
+                {
+                    int antal = 0;
+
+                    for (int jamfor = 0; jamfor < _temperatur.Length; jamfor++)
+                    {
+                        if (_temperatur[i] == _temperatur[jamfor])
+                        {
+                            antal++;
+                        }
+                    }
+
+                    // Kontrollerar om temperaturen förekommer lika många gånger som högsta antalet
+                    if (antal == mestForekommande)
+                    {
+                        // Kontrollerar att temperaturen inte redan skrivits ut
+                        bool tempUtskriven = false;
+
+                        for (int jamfor = 0; jamfor < i; jamfor++)
+                        {
+                            if (_temperatur[i] == _temperatur[jamfor])
+                            {
+                                tempUtskriven = true;
+                            }
+                        }
+
+                        if (!tempUtskriven)
+                        {
+                            Console.WriteLine($"\t{_temperatur[i]} °C");
+                        }
+                    }
+                }
+            }
         }
 
 
